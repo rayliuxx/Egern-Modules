@@ -1,0 +1,68 @@
+name: "Apple APNs 推送"
+description: "Apple Push Notification Service 苹果推送流量代理规则"
+author: "Custom"
+icon: "bell.badge"
+
+compat_arguments:
+  APNS_POLICY: "PROXY"
+
+rules:
+  # Apple APNs domain rules
+  - domain_suffix:
+      match: "push.apple.com"
+      policy: "{{{APNS_POLICY}}}"
+
+  - domain_suffix:
+      match: "akadns.net"
+      policy: "{{{APNS_POLICY}}}"
+
+  - domain_keyword:
+      match: "apple.com.edgekey.net"
+      policy: "{{{APNS_POLICY}}}"
+
+  # IPv4 rules
+  - ip_cidr:
+      match: "17.249.0.0/16"
+      policy: "{{{APNS_POLICY}}}"
+      no_resolve: true
+
+  - ip_cidr:
+      match: "17.252.0.0/16"
+      policy: "{{{APNS_POLICY}}}"
+      no_resolve: true
+
+  - ip_cidr:
+      match: "17.57.144.0/22"
+      policy: "{{{APNS_POLICY}}}"
+      no_resolve: true
+
+  - ip_cidr:
+      match: "17.188.128.0/18"
+      policy: "{{{APNS_POLICY}}}"
+      no_resolve: true
+
+  - ip_cidr:
+      match: "17.188.20.0/23"
+      policy: "{{{APNS_POLICY}}}"
+      no_resolve: true
+
+  # IPv6 rules
+  - ip_cidr6:
+      match: "2620:149:a44::/48"
+      policy: "{{{APNS_POLICY}}}"
+      no_resolve: true
+
+  - ip_cidr6:
+      match: "2403:300:a42::/48"
+      policy: "{{{APNS_POLICY}}}"
+      no_resolve: true
+
+  - ip_cidr6:
+      match: "2403:300:a51::/48"
+      policy: "{{{APNS_POLICY}}}"
+      no_resolve: true
+
+  - ip_cidr6:
+      match: "2a01:b740:a42::/48"
+      policy: "{{{APNS_POLICY}}}"
+      no_resolve: true
